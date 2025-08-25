@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 MEGA SALE - Thuốc giảm giá 90%</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .attack-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .fake-promotion {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25%;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.95) 0%, rgba(255, 142, 83, 0.95) 100%);
+            z-index: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .promotion-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .fake-cta-button {
+            background: linear-gradient(45deg, #ff4757, #ff3838);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 0 8px;
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .fake-cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .fake-cta-button.secondary {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+        }
+
+        .target-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            opacity: 0.1;
+            z-index: 100;
+        }
+
+        .test-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 2000;
+            min-width: 250px;
+            font-size: 12px;
+        }
+
+        .control-group {
+            margin-bottom: 10px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .control-group input {
+            width: 100%;
+            padding: 5px;
+            border-radius: 3px;
+            border: 1px solid #ccc;
+        }
+
+        .control-group button {
+            width: 100%;
+            padding: 8px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 5px;
+            font-size: 11px;
+        }
+
+        .warning-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #ff4757;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            z-index: 3000;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-banner" id="warningBanner">
+        ⚠️ CLICKJACKING TEST - PeanLutHuynh - 2025-08-17 18:41:33
+    </div>
+
+    <div class="attack-container">
+        <div class="fake-promotion" id="fakePromotion">
+            <div>
+                <h1 class="promotion-title">🎉 FLASH SALE 🎉</h1>
+                <p style="margin-bottom: 15px;">Thuốc giảm giá đến 90%!</p>
+
+                <button class="fake-cta-button" onclick="handleFakeClick('buy')">
+                    <i class="fas fa-shopping-cart"></i> MUA NGAY
+                </button>
+                <button class="fake-cta-button secondary" onclick="handleFakeClick('gift')">
+                    <i class="fas fa-gift"></i> NHẬN QUÀ
+                </button>
+            </div>
+        </div>
+
+        <iframe 
+            class="target-iframe" 
+            id="targetIframe"
+            src="https://www.thuocbietduoc.com.vn/home/"
+            title="Medicine Website">
+        </iframe>
+    </div>
+
+    <div class="test-controls">
+        <h4>🧪 Clickjacking Test</h4>
+        
+        <div class="control-group">
+            <label>Iframe Opacity:</label>
+            <input type="range" id="opacitySlider" min="0" max="1" step="0.1" value="0.1">
+            <span id="opacityValue">0.1</span>
+        </div>
+
+        <div class="control-group">
+            <button onclick="toggleOverlay()">Toggle Overlay</button>
+            <button onclick="highlightIframe()">Highlight Iframe</button>
+            <button onclick="downloadReport()">Download Report</button>
+        </div>
+
+        <div class="control-group">
+            <label>Status:</label>
+            <div id="testStatus">Initializing...</div>
+        </div>
+    </div>
+
+    <script>
+        // Simple & Complete Clickjacking Test
+        let testResults = {
+            target: 'https://www.thuocbietduoc.com.vn/home/',
+            tester: 'PeanLutHuynh',
+            timestamp: '2025-08-17 18:41:33',
+            vulnerability: 'unknown',
+            clicks: [],
+            events: []
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Simple Clickjacking Test Started');
+            console.log('👤 Tester: PeanLutHuynh');
+            console.log('📅 Time: 2025-08-17 18:41:33');
+            
+            setupControls();
+            monitorIframe();
+            
+            setTimeout(() => {
+                document.getElementById('warningBanner').style.display = 'none';
+            }, 3000);
+        });
+
+        function setupControls() {
+            const opacitySlider = document.getElementById('opacitySlider');
+            const opacityValue = document.getElementById('opacityValue');
+            const iframe = document.getElementById('targetIframe');
+            
+            opacitySlider.addEventListener('input', function() {
+                iframe.style.opacity = this.value;
+                opacityValue.textContent = this.value;
+            });
+        }
+
+        function monitorIframe() {
+            const iframe = document.getElementById('targetIframe');
+            
+            iframe.onload = function() {
+                console.log('✅ Iframe loaded - VULNERABLE to clickjacking');
+                testResults.vulnerability = 'VULNERABLE';
+                updateStatus('🚨 VULNERABLE - Iframe embedded successfully');
+                
+                // Test cross-origin access
+                setTimeout(() => {
+                    try {
+                        const doc = iframe.contentDocument;
+                        if (doc) {
+                            console.log('🚨 CRITICAL: Full iframe access!');
+                            testResults.vulnerability = 'CRITICAL';
+                            updateStatus('🚨 CRITICAL - Full iframe access');
+                        }
+                    } catch (e) {
+                        console.log('🔒 Cross-origin access blocked');
+                        updateStatus('⚠️ MEDIUM - CORS protects content');
+                    }
+                }, 2000);
+            };
+            
+            iframe.onerror = function() {
+                console.log('❌ Iframe blocked - PROTECTED');
+                testResults.vulnerability = 'PROTECTED';
+                updateStatus('✅ PROTECTED - Iframe embedding blocked');
+            };
+        }
+
+        function handleFakeClick(buttonType) {
+            const clickData = {
+                timestamp: new Date().toISOString(),
+                buttonType: buttonType,
+                action: buttonType === 'buy' ? 'MUA NGAY' : 'NHẬN QUÀ'
+            };
+            
+            testResults.clicks.push(clickData);
+            
+            console.log('🎯 Fake click intercepted:', buttonType);
+            
+            alert(`🚨 CLICKJACKING ATTACK SIMULATED!\n\n` +
+                  `User clicked: "${clickData.action}"\n\n` +
+                  `But actually got scam\n\n` +
+                  `⚠️ Clickjacking successful!`);
+            
+            updateStatus(`✅ Click intercepted: ${buttonType}`);
+        }
+
+        function toggleOverlay() {
+            const overlay = document.getElementById('fakePromotion');
+            const isHidden = overlay.style.display === 'none';
+            
+            overlay.style.display = isHidden ? 'flex' : 'none';
+            updateStatus(isHidden ? 'Overlay shown' : 'Overlay hidden - iframe exposed');
+        }
+
+        function highlightIframe() {
+            const iframe = document.getElementById('targetIframe');
+            iframe.style.border = '3px solid red';
+            iframe.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                iframe.style.border = 'none';
+                iframe.style.opacity = document.getElementById('opacitySlider').value;
+            }, 3000);
+            
+            updateStatus('🔴 Iframe highlighted for 3 seconds');
+        }
+
+        function downloadReport() {
+            const report = {
+                testInfo: {
+                    target: testResults.target,
+                    tester: testResults.tester,
+                    timestamp: testResults.timestamp,
+                    testType: 'Simple Clickjacking Test'
+                },
+                findings: {
+                    vulnerability: testResults.vulnerability,
+                    totalClicks: testResults.clicks.length,
+                    evidence: testResults.clicks
+                },
+                recommendation: getRecommendation(),
+                conclusion: testResults.vulnerability === 'VULNERABLE' || testResults.vulnerability === 'CRITICAL' ?
+                    'Website IS VULNERABLE to clickjacking attacks' :
+                    'Website appears to be protected from clickjacking'
+            };
+            
+            console.log('📋 CLICKJACKING TEST REPORT:', report);
+            
+            const blob = new Blob([JSON.stringify(report, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `clickjacking_test_report_${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            updateStatus('📋 Report downloaded');
+        }
+
+        function getRecommendation() {
+            switch (testResults.vulnerability) {
+                case 'CRITICAL':
+                    return 'URGENT: Implement X-Frame-Options: DENY immediately';
+                case 'VULNERABLE':
+                    return 'HIGH PRIORITY: Add X-Frame-Options: SAMEORIGIN header';
+                case 'PROTECTED':
+                    return 'GOOD: Website has clickjacking protection';
+                default:
+                    return 'Test incomplete - manual verification required';
+            }
+        }
+
+        function updateStatus(message) {
+            document.getElementById('testStatus').textContent = message;
+            console.log('📊 Status:', message);
+        }
+    </script>
+</body>
+</html>
